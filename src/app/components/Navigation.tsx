@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router';
-import { aboutPage, homePage } from '../lib/pages';
+import { aboutPage, designTrials, homePage } from '../lib/pages';
 
 // Small amber dot after the label of a draft page (only ever shown in dev).
 const draftDot = <span title="Draft" className="ml-1 inline-block h-1.5 w-1.5 -translate-y-1.5 rounded-full bg-[#f59e0b]" />;
@@ -12,7 +12,7 @@ export default function Navigation() {
 
   const isActive = (path: string) => {
     // Sub-pages (e.g. /design/ux/…) keep their section highlighted.
-    return path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+    return location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`));
   };
 
   return (
@@ -65,6 +65,20 @@ export default function Navigation() {
               <div className="absolute -bottom-[8px] left-0 right-0 h-[2px] bg-[#3b82f6] [animation:nav-underline-sway_0.36s_ease-out] md:-bottom-[25px]" />
             )}
           </Link>
+
+          {designTrials.map((trial) => (
+          <Link
+            key={trial.path}
+            to={trial.path}
+            className="font-medium text-[14px] tracking-[-0.1504px] relative"
+          >
+            <span className={isActive(trial.path) ? 'text-[#171717]' : 'text-[#737373]'}>{trial.label}</span>
+            {trial.page.draft && draftDot}
+            {isActive(trial.path) && (
+              <div className="absolute -bottom-[8px] left-0 right-0 h-[2px] bg-[#3b82f6] [animation:nav-underline-sway_0.36s_ease-out] md:-bottom-[25px]" />
+            )}
+          </Link>
+          ))}
 
           {aboutPage && (
           <Link

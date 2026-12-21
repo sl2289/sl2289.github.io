@@ -28,3 +28,10 @@ function findPage(name: string): SitePage | undefined {
 
 export const homePage = findPage('home');
 export const aboutPage = findPage('about');
+
+// Other versions of the Design overview kept as drafts in src/app/pages/ (_design-old.tsx):
+// each gets its own address and a nav link while its file exists. To try out a new version,
+// add src/app/pages/_design-new.tsx and a line here.
+export const designTrials = [{ name: 'design-old', label: 'Design (old)' }]
+  .map(({ name, label }) => ({ path: `/${name}`, label, page: findPage(name) }))
+  .filter((trial): trial is { path: string; label: string; page: SitePage } => !!trial.page);

@@ -1,0 +1,147 @@
+/* /design5 — white, wide and clear: a compact intro, then big covers side by side.
+   Structure first; the polish is in the details. Scoped under .d5. */
+
+.d5 {
+  --ink: #111113;
+  --muted: #6e6e73;
+  --line: rgba(17, 17, 19, 0.1);
+  --accent: #1e3a8a;
+  --serif: ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  background: #fff;
+  color: var(--ink);
+}
+
+html[data-d5] [data-topbar] {
+  background: rgba(255, 255, 255, 0.78);
+}
+/* The underline under the current nav item follows this page's accent. */
+html[data-d5] [data-topbar] nav a > div {
+  background: #1e3a8a;
+}
+
+.d5-mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.d5-serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Entrance: intro fades up on load, cards as they scroll into view (.is-in set in JS). */
+.d5-up {
+  animation: d5-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+@keyframes d5-up {
+  from { opacity: 0; transform: translateY(18px); }
+}
+.d5-card {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--col, 0) * 90ms);
+}
+.d5-card.is-in { opacity: 1; transform: none; }
+
+/* Pointing at one project quietens the others in its section. */
+@media (hover: hover) {
+  .d5-grid:hover .d5-card.is-in:not(:hover) { opacity: 0.45; transition-delay: 0s; transition-duration: 0.35s; }
+}
+
+.d5-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f3f3f4;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.d5-cover img,
+.d5-cover video {
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.d5-card:hover .d5-cover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--line), 0 28px 50px -28px rgba(17, 17, 19, 0.35);
+}
+.d5-card:hover .d5-cover img,
+.d5-card:hover .d5-cover video { transform: scale(1.03); }
+
+/* "View" pill that slides into the cover's corner on hover. */
+.d5-view {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.d5-card:hover .d5-view { opacity: 1; transform: none; }
+.d5-card:hover .d5-title { color: var(--accent); }
+.d5-title { transition: color 0.2s ease; }
+
+/* Floating section switch at the bottom of the screen. */
+.d5-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 40;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(1.5);
+  padding: 5px;
+  box-shadow: 0 12px 36px -14px rgba(17, 17, 19, 0.35);
+}
+.d5-switch button {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.d5-switch button:hover { color: var(--ink); }
+.d5-switch button.is-on { background: var(--ink); color: #fff; }
+.d5-switch button .n { margin-right: 8px; opacity: 0.55; font-family: var(--mono); font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d5-up { animation: none; }
+  .d5-card { opacity: 1; transform: none; transition: none; }
+}
+
+/* Too wide for phones, where the page is a single short column anyway. */
+@media (max-width: 767px) {
+  .d5-switch { display: none; }
+}
+
+/* Header section links: the arrow drops a little on hover. */
+.d5-down { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.d5-jump:hover .d5-down { transform: translateY(4px); }
+
+/* "View all →" at the end of a section's title row. */
+.d5-all { color: var(--ink); transition: color 0.2s ease; }
+.d5-all > span { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.d5-all:hover { color: var(--accent); }
+.d5-all:hover > span { transform: translateX(4px); }

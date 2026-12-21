@@ -4,7 +4,7 @@ import ResearchPage from "./components/ResearchPage";
 import DesignPage from "./components/DesignPage";
 import DesignCategoryPage from "./components/DesignCategoryPage";
 import DesignProjectPage from "./components/DesignProjectPage";
-import { aboutPage, homePage, type SitePage } from "./lib/pages";
+import { aboutPage, designTrials, homePage, type SitePage } from "./lib/pages";
 
 const toResearch = () => <Navigate to="/research" replace />;
 
@@ -31,6 +31,8 @@ export const router = createBrowserRouter([
       { index: true, Component: pageRoute(homePage) },
       { path: "research", Component: ResearchPage },
       { path: "design", Component: DesignPage },
+      // Trial versions of the Design overview (drafts in src/app/pages/).
+      ...designTrials.map((trial) => ({ path: trial.path.slice(1), Component: pageRoute(trial.page) })),
       { path: "design/:category", Component: DesignCategoryPage },
       { path: "design/:category/:slug", Component: DesignProjectPage },
       { path: "about", Component: pageRoute(aboutPage) },
