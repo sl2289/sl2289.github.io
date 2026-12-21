@@ -6,7 +6,7 @@ summary: "A multimodal AI system that adds visual input cues to existing screenc
 cover: "project-cover.png"
 year: "2025–2026"
 role: "First author · Lead researcher & designer"
-tools: "Figma, Multimodal AI, Prototyping, User evaluation"
+tools: "Figma · Python · OpenCV · EasyOCR · Whisper · Multimodal LLM"
 order: 1
 ---
 

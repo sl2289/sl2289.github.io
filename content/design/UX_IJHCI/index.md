@@ -6,7 +6,7 @@ summary: "Understanding cross-device workflows and usability barriers"
 cover: "project-cover.png"
 year: "2025–2026"
 role: "First author · Lead researcher"
-tools: "Interviews, Survey (n=87), Contextual inquiry (n=8), Thematic analysis"
+tools: "Figma · Qualtrics · Python · VIA (VGG Image Annotator)"
 order: 0
 ---
 
