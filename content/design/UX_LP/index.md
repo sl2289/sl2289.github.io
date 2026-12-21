@@ -6,7 +6,7 @@ summary: "Intelligent Interface"
 cover: "0.png"
 year: 2026  
 tools: "Figma"
-order: 0
+order: 2
 ---
 
 <div class="stack">

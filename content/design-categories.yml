@@ -3,6 +3,7 @@
 #        To move 3D/Motion to the top, just change the numbers — no need to move the blocks.
 # label: the section name, used everywhere — the heading on the Design page, the
 #        "On This Page" sidebar, the category page heading and "← Back to …" links.
+# preview: how many projects the section shows on the Design page before "MORE →" (default 2).
 # A project's `category` in its index.md must match one of these ids (don't rename an id:
 # it is part of the URL).
 - id: mr
@@ -11,6 +12,7 @@
   description: "Immersive experiences, spatial interfaces, and gesture-based interactions."
 - id: ux
   order: 1
+  preview: 4
   label: "UX Research & Interaction Design"
   description: "Human-centered research, interface design, and AI-assisted interactive systems."
 - id: 3d-motion

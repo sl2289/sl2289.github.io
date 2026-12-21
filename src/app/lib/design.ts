@@ -11,6 +11,7 @@ export interface DesignCategory {
   title?: string;
   description?: string;
   order?: number;
+  preview?: number; // how many projects to show on the Design page (default 2)
 }
 
 export interface DesignProject {

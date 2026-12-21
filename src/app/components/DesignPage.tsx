@@ -5,6 +5,7 @@ import { bodyText, wideContainer, sectionHeading, sidebarHeading, sidebarItem } 
 import { useSectionNav } from '../lib/useSectionNav';
 
 // How many projects each section shows before "MORE →".
+// A category can override this with `preview:` in content/design-categories.yml.
 const PREVIEW_COUNT = 2;
 
 // Contact links in the sidebar (Behance / RedNote) are hidden until the real URLs are added.
@@ -43,7 +44,7 @@ export default function DesignPage() {
                   </h2>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
-                    {projects.slice(0, PREVIEW_COUNT).map((project) => (
+                    {projects.slice(0, category.preview ?? PREVIEW_COUNT).map((project) => (
                       <DesignProjectCard key={project.slug} project={project} />
                     ))}
                   </div>
