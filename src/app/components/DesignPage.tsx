@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import DesignProjectCard from './DesignProjectCard';
 import { designCategories, projectsIn } from '../lib/design';
-import { bodyText, wideContainer, sectionHeading, sidebarHeading, sidebarItem } from './typography';
+import { bodyText, wideContainer, sectionHeading, sidebarColumn, sidebarHeading, sidebarItem } from './typography';
 import { useSectionNav } from '../lib/useSectionNav';
 
 // How many projects each section shows before "MORE →".
@@ -63,7 +63,7 @@ export default function DesignPage() {
           </div>
 
           {/* Sticky Sidebar */}
-          <div className="w-full flex-shrink-0 lg:w-auto lg:min-w-[160px]">
+          <div className={sidebarColumn}>
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="border-l-2 border-[#e5e5e5] pl-6">
                 <h3 className={sidebarHeading}>

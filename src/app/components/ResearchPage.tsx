@@ -1,7 +1,7 @@
 import ProfileSidebar from './ProfileSidebar';
 import PublicationList from './PublicationList';
 import { publications, teaching, honors, education, researchAboutHtml, profile } from '../lib/content';
-import { pageContainer, sectionHeading, sidebarHeading, sidebarItem } from './typography';
+import { sectionHeading, sidebarColumn, sidebarHeading, sidebarItem, wideContainer } from './typography';
 import { useSectionNav } from '../lib/useSectionNav';
 
 const SECTIONS = [
@@ -21,7 +21,7 @@ export default function ResearchPage() {
 
   return (
     <div className="bg-[#f7f7f7] min-h-screen">
-      <div className={pageContainer}>
+      <div className={wideContainer}>
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-12">
           {/* Profile Sidebar — content/profile.yml */}
           <ProfileSidebar profile={profile} />
@@ -128,7 +128,7 @@ export default function ResearchPage() {
           </div>
 
           {/* Sticky Sidebar */}
-          <div className="hidden w-[180px] flex-shrink-0 xl:block">
+          <div className={sidebarColumn}>
             <div className="lg:sticky lg:top-24">
               <div className="border-l-2 border-[#e5e5e5] pl-6">
                 <h3 className={sidebarHeading}>
