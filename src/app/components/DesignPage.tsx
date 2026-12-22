@@ -121,12 +121,9 @@ export default function DesignPage() {
                     <span className="d5-view">View case study ↗</span>
                   </div>
 
-                  <div className="mt-4 flex items-baseline gap-4 px-1">
+                  <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-4 px-1">
                     <span className="d5-mono text-[var(--muted)]">{pad(n + 1)}</span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="d5-title text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] md:text-[22px]">{project.title}</h3>
-                      {project.summary && <p className="mt-1 line-clamp-1 text-[14px] leading-[22px] text-[var(--muted)]">{project.summary}</p>}
-                    </div>
+                    <h3 className="d5-title text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] md:text-[22px]">{project.title}</h3>
                     <span className="d5-mono hidden text-right text-[var(--muted)] sm:block">
                       {project.type}
                       {project.type && project.year && <br />}

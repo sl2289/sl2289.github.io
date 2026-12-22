@@ -1,8 +1,8 @@
 ---
-title: "MR Shopping UI"
+title: "A Mixed-Reality Shopping Guide"
 category: ux
-type: "Mixed Reality"
-summary: "VR/MR UI design"
+type: "UI · Mixed Reality"
+summary: "A mixed-reality shopping guide that overlays route navigation onto the supermarket aisle through a headset, combining spatial wayfinding with multimodal interaction."
 cover: "Cover4.jpg"
 year: 2023  
 tools: "Figma, Cinema 4D, After Effects"

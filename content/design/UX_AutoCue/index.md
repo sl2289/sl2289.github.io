@@ -1,8 +1,8 @@
 ---
-title: "AutoCue"
+title: "A Human-in-the-Loop AI Augmentation System"
 category: ux
-type: "UX Research & Interaction Design"
-summary: "A multimodal AI system that adds visual input cues to existing screencast tutorials"
+type: "Human–AI Interaction"
+summary: "Making implicit interactions visible. A multimodal AI pipeline infers hidden inputs from video and turns them into visual cues, with humans in the loop."
 cover: "project-cover.png"
 year: "2025–2026"
 role: "First author · Lead researcher & designer"

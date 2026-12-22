@@ -49,10 +49,6 @@ html[data-d5] [data-topbar] nav a > div {
 }
 .d5-card.is-in { opacity: 1; transform: none; }
 
-/* Pointing at one project quietens the others in its section. */
-@media (hover: hover) {
-  .d5-grid:hover .d5-card.is-in:not(:hover) { opacity: 0.45; transition-delay: 0s; transition-duration: 0.35s; }
-}
 
 .d5-cover {
   position: relative;

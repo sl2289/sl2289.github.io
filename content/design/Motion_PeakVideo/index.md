@@ -3,7 +3,7 @@
 # then replace the images and text.
 # A folder name starting with "_" (like this one) is a DRAFT: visible while running
 # `npm run dev`, left out of the live site. Remove the "_" when it is ready to publish.
-title: "TAICHI"
+title: "TAICHI Promotion Video"
 category: 3d-motion                  # mr | ux | 3d-motion  (see content/design-categories.yml)
 type: "Motion"          # small label above the title on the card
 summary: "An experimental motion graphics piece introducing TAICHI, an innovative sneaker material."

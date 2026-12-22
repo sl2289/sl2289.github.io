@@ -4,6 +4,7 @@
      <div class="row">…</div>         side by side (2, 3, 4… items), stacks on phones
      <figure>…<figcaption>…</figcaption></figure>   media with a caption
      <div class="stack">…</div>       images/videos stacked edge to edge, no gaps (long case-study boards)
+     <div class="hotspot">…</div>     an image with clickable areas on top (see the end of this file)
      <div class="spacer"></div>        extra vertical space
      <iframe src="…youtube…">          responsive 16:9 embed */
 
@@ -231,3 +232,36 @@
   border-radius: 0;
 }
 
+/* Clickable areas on top of an image:
+     <div class="hotspot">
+       <img src="board.png">
+       <a href="/design/ux/Other_Project" aria-label="Next project"
+          style="left:50%; top:70%; width:40%; height:20%"></a>
+     </div>
+   Positions are percentages of the image, so the area stays in place at every size. */
+.design-prose .hotspot {
+  position: relative;
+  margin: 2rem 0;
+}
+.design-prose .stack > .hotspot {
+  margin: 0;
+}
+.design-prose .hotspot > img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.design-prose .stack > .hotspot > img {
+  border-radius: 0;
+}
+.design-prose .hotspot > a {
+  position: absolute;
+  border-radius: 1.2vw;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.design-prose .hotspot > a:hover,
+.design-prose .hotspot > a:focus-visible {
+  background-color: rgba(30, 58, 138, 0.05);
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.35);
+  outline: none;
+}

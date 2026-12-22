@@ -1,8 +1,8 @@
 ---
-title: "AI-Assisted Healthcare"
+title: "Health Insurance App with an AI Agent"
 category: ux
-type: "UI/UX"
-summary: "Intelligent Interface"
+type: "UI/UX · Visual Design"
+summary: "A concept mobile app that brings coverage, claims, and provider search into one experience, guided by an AI agent. A showcase of visual design and intelligent interface."
 cover: "0.png"
 year: 2026  
 tools: "Figma"

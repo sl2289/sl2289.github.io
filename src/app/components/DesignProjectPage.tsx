@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Link, Navigate, useParams } from 'react-router';
+import { useEffect, type MouseEvent } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { designCategories, designProjects } from '../lib/design';
 import { backLink, bodyText } from './typography';
 
@@ -8,9 +8,22 @@ export default function DesignProjectPage() {
   const project = designProjects.find((p) => p.slug === slug && p.category === categoryId);
   const category = designCategories.find((c) => c.id === categoryId);
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  // Links to other pages of this site inside the write-up (e.g. a "next project" hotspot)
+  // switch pages in place instead of reloading the whole site.
+  const followInternalLink = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as HTMLElement).closest('a');
+    const href = link?.getAttribute('href');
+    if (!href || !href.startsWith('/') || href.startsWith('//') || link?.target === '_blank') return;
+    event.preventDefault();
+    navigate(href);
+  };
 
   if (!project) return <Navigate to={category ? `/design/${category.id}` : '/design'} replace />;
 
@@ -58,7 +71,7 @@ export default function DesignProjectPage() {
         </header>
 
         {/* Free-form layout from content/design/<slug>/index.md — styles in src/styles/design.css */}
-        <div className="design-prose" dangerouslySetInnerHTML={{ __html: project.bodyHtml }} />
+        <div className="design-prose" onClick={followInternalLink} dangerouslySetInnerHTML={{ __html: project.bodyHtml }} />
       </article>
     </div>
   );
