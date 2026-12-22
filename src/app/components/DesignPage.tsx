@@ -123,7 +123,7 @@ export default function DesignPage() {
 
                   <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-4 px-1">
                     <span className="d5-mono text-[var(--muted)]">{pad(n + 1)}</span>
-                    <h3 className="d5-title text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] md:text-[22px]">{project.title}</h3>
+                    <h3 className="d5-title text-[19px] font-medium leading-[1.2] tracking-[-0.025em] md:text-[22px]">{project.title}</h3>
                     <span className="d5-mono hidden text-right text-[var(--muted)] sm:block">
                       {project.type}
                       {project.type && project.year && <br />}
